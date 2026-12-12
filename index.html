@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eniscagri — Full-Stack Developer & Dijital Ürün Geliştirici</title>
+    <meta name="description" content="Enis Çağrı Gilik — Dijital dünyada anlamlı izler bırakan Full-Stack Developer ve Teknoloji Girişimcisi.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        canvas: '#FAF9F6',
+                        ink: '#171717',
+                        muted: '#737373',
+                        borderline: '#EAE8E3',
+                        neon: '#D6FA69',
+                        darkcard: '#1D1D1B',
+                        softcard: '#F3F2EE',
+                        bluebadge: '#EEF3FF',
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                        '5xl': '2.5rem',
+                    },
+                    letterSpacing: {
+                        tightest: '-0.04em',
+                        tighter: '-0.03em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #171717;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Özel ince scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4D2CC;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A3A19B;
+        }
+
+        /* Kart içi yumuşak gölgeler ve hover geçişleri */
+        .project-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -15px rgba(23, 23, 23, 0.06);
+        }
+    </style>
+</head>
+<body class="selection:bg-neon selection:text-ink">
+
+    <!-- Üst Navigasyon (Sticky Minimal) -->
+    <header class="sticky top-0 z-40 bg-canvas/85 backdrop-blur-md border-b border-borderline/60">
+        <div class="max-w-[1140px] mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
+            <!-- Marka / İsim -->
+            <a href="#" class="font-display font-bold text-lg tracking-tight text-ink flex items-center gap-1.5 group">
+                <span>eniscagri</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-ink group-hover:bg-[#98C21D] transition-colors"></span>
+            </a>
+
+            <!-- Menü Linkleri -->
+            <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-muted">
+                <a href="#projeler" class="hover:text-ink transition-colors">Projeler</a>
+                <a href="#hakkimda" class="hover:text-ink transition-colors">Hakkımda</a>
+                <a href="#yazilar" class="hover:text-ink transition-colors">Yazılar</a>
+            </nav>
+
+            <!-- CTA Butonu -->
+            <div class="flex items-center gap-3">
+                <a href="#iletisim" class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-ink text-white text-xs sm:text-sm font-medium hover:bg-neutral-800 transition-all active:scale-95">
+                    Birlikte çalışalım
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO BÖLÜMÜ -->
+        <section class="max-w-[1140px] mx-auto px-6 sm:px-10 pt-20 pb-24 sm:pt-28 sm:pb-32">
+            <!-- Müsaitlik Rozeti -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-borderline shadow-2xs mb-8">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+                <span class="text-[11px] font-semibold tracking-wider uppercase text-neutral-600">
+                    YENİ PROJELERE AÇIĞIM
+                </span>
+            </div>
+
+            <!-- Büyük Editorial Başlık -->
+            <h1 class="font-display font-extrabold text-[2.75rem] sm:text-6xl md:text-[4.5rem] leading-[1.06] tracking-tightest text-ink max-w-3xl mb-7">
+                Dijital dünyada<br>
+                anlamlı izler<br>
+                bırakıyorum.
+            </h1>
+
+            <!-- Alt Açıklama -->
+            <p class="text-base sm:text-lg text-muted leading-relaxed max-w-xl mb-10 font-normal">
+                Merhaba, ben Enis Çağrı. Fikirleri sıfırdan ölçeklenebilir web uygulamalarına, topluluk platformlarına ve yapay zekâ destekli ürünlere dönüştürüyorum.
+            </p>
+
+            <!-- Aksiyon Butonları -->
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="#projeler" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-ink text-white text-sm font-medium hover:bg-neutral-800 transition-all group">
+                    <span>Projeleri keşfet</span>
+                    <i data-lucide="arrow-down-right" class="w-4 h-4 text-neon transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5"></i>
+                </a>
+                <a href="#hakkimda" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white border border-borderline text-ink text-sm font-medium hover:bg-softcard transition-colors">
+                    Hakkımda daha fazla
+                </a>
+            </div>
+        </section>
+
+        <!-- 01 / SEÇİLİ İŞLER (CV PROJELERİ & DENEYİMLERİ) -->
+        <section id="projeler" class="max-w-[1140px] mx-auto px-6 sm:px-10 py-20 border-t border-borderline">
+            <!-- Bölüm Üst Başlığı -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14">
+                <div>
+                    <span class="block text-[11px] font-semibold tracking-widest uppercase text-muted mb-2.5">
+                        01 / SEÇİLİ İŞLER
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink">
+                        Fikirden deneyime.
+                    </h2>
+                </div>
+                <p class="text-sm text-muted max-w-xs">
+                    Kurucusu olduğum ve tam yığın geliştirdiğim aktif dijital ürünler ve girişimler.
+                </p>
+            </div>
+
+            <!-- 2x2 Asimetrik / Editorial Kart Izgarası -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
+                
+                <!-- KART 1: DEUCRITIC (Kurucu & Full-Stack Developer) -->
+                <article class="group cursor-pointer" onclick="openProjectModal('deucritic')">
+                    <div class="project-card relative aspect-[4/3] w-full rounded-3xl bg-white border border-borderline p-8 sm:p-10 flex flex-col justify-between overflow-hidden mb-5">
+                        <!-- Üst Mini Header -->
+                        <div class="flex items-center justify-between">
+                            <span class="font-display font-extrabold text-sm tracking-tight text-ink flex items-center gap-1.5">
+                                deucritic<span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+                            </span>
+                            <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-softcard text-muted">
+                                Eyl 2025 — Kas 2026
+                            </span>
+                        </div>
+
+                        <!-- Orta Mockup Tipografisi (Görseldeki 'orbit.' tarzı temiz ürün vitrini) -->
+                        <div class="my-auto py-4">
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-semibold mb-3">
+                                <i data-lucide="sparkles" class="w-3 h-3"></i> Kampüs & Topluluk Platformu
+                            </div>
+                            <h4 class="font-display font-bold text-2xl sm:text-3xl tracking-tight text-ink leading-tight mb-3">
+                                Kampüsün sesi,<br>
+                                <span class="text-neutral-400">ortak bir hafızada.</span>
+                            </h4>
+                            <div class="flex items-center gap-2 mt-4">
+                                <span class="px-3.5 py-1.5 rounded-full bg-ink text-white text-[11px] font-medium">
+                                    Anonim & Açık Tartışma
+                                </span>
+                                <span class="px-3 py-1.5 rounded-full border border-borderline text-muted text-[11px] font-medium">
+                                    DEÜ Öğrencileri
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Alt Dekoratif Çizgi -->
+                        <div class="flex items-center justify-between text-[11px] text-neutral-400 pt-3 border-t border-borderline/70">
+                            <span>deucritic.com</span>
+                            <span class="group-hover:text-ink transition-colors flex items-center gap-1 font-medium">
+                                Detayları incele <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Kart Altı Metin -->
+                    <div class="flex items-start justify-between gap-4 px-1">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-ink group-hover:text-neutral-600 transition-colors">
+                                DeuCritic
+                            </h3>
+                            <p class="text-sm text-muted mt-0.5">
+                                Dokuz Eylül Üniversitesi öğrencileri için akademik ve sosyal geri bildirim platformu.
+                            </p>
+                        </div>
+                        <span class="shrink-0 text-[10px] font-semibold tracking-wider uppercase text-muted border border-borderline rounded-full px-3 py-1 bg-white">
+                            KURUCU • FULL-STACK
+                        </span>
+                    </div>
+                </article>
+
+                <!-- KART 2: ENARMI.COM (Social Commerce & C2C — Satın Alındı) -->
+                <article class="group cursor-pointer" onclick="openProjectModal('enarmi')">
+                    <div class="project-card relative aspect-[4/3] w-full rounded-3xl bg-[#F3F1EC] border border-borderline p-8 sm:p-10 flex flex-col justify-between overflow-hidden mb-5">
+                        <!-- Üst Mini Header -->
+                        <div class="flex items-center justify-between">
+                            <span class="font-display font-bold text-xs tracking-widest uppercase text-ink">
+                                ENARMI
+                            </span>
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-100/80 text-emerald-800">
+                                Exit / Satın Alındı (2023)
+                            </span>
+                        </div>
+
+                        <!-- Orta Editorial Alan (Görseldeki 'MORI' tarzı sıcak tipografi) -->
+                        <div class="my-auto text-center px-4">
+                            <p class="font-display font-medium text-2xl sm:text-3xl tracking-tight text-ink leading-snug">
+                                Sosyal etkileşim,<br>
+                                <span class="italic font-normal text-neutral-500">yerel ticaretle buluştu.</span>
+                            </p>
+                            <div class="mt-5 inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-white/80 backdrop-blur-xs border border-borderline/80 text-xs text-neutral-600">
+                                <span> İlk deneyimler </span>
+                                <span class="text-neutral-300">•</span>
+                                <span>C2C Pazar Yeri</span>
+                            </div>
+                        </div>
+
+                        <!-- Alt Bilgi -->
+                        <div class="flex items-center justify-between text-[11px] text-neutral-500 pt-3 border-t border-black/5">
+                            <span>Kas 2021 — Kas 2023</span>
+                            <span class="group-hover:text-ink transition-colors flex items-center gap-1 font-medium">
+                                Hikâyeyi oku <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Kart Altı Metin -->
+                    <div class="flex items-start justify-between gap-4 px-1">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-ink group-hover:text-neutral-600 transition-colors">
+                                Enarmi.com
+                            </h3>
+                            <p class="text-sm text-muted mt-0.5">
+                                Sosyal medya dinamiklerini C2C yerel pazar yeri modeliyle birleştiren girişim.
+                            </p>
+                        </div>
+                        <span class="shrink-0 text-[10px] font-semibold tracking-wider uppercase text-muted border border-borderline rounded-full px-3 py-1 bg-white">
+                            SOSYAL TİCARET • E-TİCARET
+                        </span>
+                    </div>
+                </article>
+
+                <!-- KART 3: TERR.AI & NOVA ANDROID (Görseldeki ikonik koyu kart + neon yeşil daire tasarımı) -->
+                <article class="group cursor-pointer" onclick="openProjectModal('terrai')">
+                    <div class="project-card relative aspect-[4/3] w-full rounded-3xl bg-darkcard p-7 sm:p-9 flex flex-col justify-between overflow-hidden mb-5">
+                        <!-- Üst Etiket -->
+                        <div class="relative z-10 flex items-center justify-between text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase text-neutral-300">
+                            <span>YAPAY ZEKÂ / MOBİL / ÜRÜN</span>
+                            <span class="text-neon">AKTİF GELİŞTİRME</span>
+                        </div>
+
+                        <!-- Merkezdeki Neon Yeşil Daire (Referans görselin birebir imza detayı) -->
+                        <div class="relative z-10 my-auto mx-auto w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-neon flex flex-col items-start justify-center p-7 sm:p-8 shadow-2xl transition-transform duration-500 group-hover:scale-105">
+                            <p class="font-display font-extrabold text-xl sm:text-2xl leading-[1.08] tracking-tight text-ink uppercase">
+                                İYİ FİKİRLER<br>
+                                İYİ TASARIMLA<br>
+                                BÜYÜR.
+                            </p>
+                        </div>
+
+                        <!-- Alt Numaralandırma -->
+                        <div class="relative z-10 flex items-center justify-between text-[11px] font-mono text-neutral-400">
+                            <span>Terr.ai & Nova App</span>
+                            <span>01 — 26</span>
+                        </div>
+                    </div>
+
+                    <!-- Kart Altı Metin -->
+                    <div class="flex items-start justify-between gap-4 px-1">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-ink group-hover:text-neutral-600 transition-colors">
+                                Terr.ai & Nova Android
+                            </h3>
+                            <p class="text-sm text-muted mt-0.5">
+                                Yeni nesil yapay zekâ ürün konsepti ve Google Play Console üzerinde yayınlanan mobil uygulama.
+                            </p>
+                        </div>
+                        <span class="shrink-0 text-[10px] font-semibold tracking-wider uppercase text-muted border border-borderline rounded-full px-3 py-1 bg-white">
+                            AI & ANDROID
+                        </span>
+                    </div>
+                </article>
+
+                <!-- KART 4: SINEMOV.COM (Ruh Hali Bazlı Film Keşif Platformu) -->
+                <article class="group cursor-pointer" onclick="openProjectModal('sinemov')">
+                    <div class="project-card relative aspect-[4/3] w-full rounded-3xl bg-white border border-borderline p-8 sm:p-10 flex flex-col justify-between overflow-hidden mb-5">
+                        <!-- Üst Bar -->
+                        <div class="flex items-center justify-between">
+                            <span class="font-display font-bold text-sm tracking-tight text-ink">
+                                sinemov.com
+                            </span>
+                            <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-bluebadge text-blue-700">
+                                Mar 2024 — Mar 2025
+                            </span>
+                        </div>
+
+                        <!-- Orta Öneri Arayüzü Simülasyonu -->
+                        <div class="my-auto space-y-3">
+                            <p class="text-xs font-medium text-muted">Şu an nasıl hissediyorsun?</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3.5 py-1.5 rounded-full bg-ink text-white text-xs font-medium">Meraklı & Düşünceli</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-softcard text-neutral-600 text-xs">Yüksek Tempo</span>
+                                <span class="px-3.5 py-1.5 rounded-full bg-softcard text-neutral-600 text-xs">Sakin Bir Akşam</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-softcard/70 border border-borderline/80 flex items-center justify-between mt-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded-xl bg-ink text-neon flex items-center justify-center">
+                                        <i data-lucide="film" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-semibold text-ink">Kişiselleştirilmiş Öneri Motoru</div>
+                                        <div class="text-[11px] text-muted">Kayıt gerektirmeyen hızlı film keşfi</div>
+                                    </div>
+                                </div>
+                                <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+                            </div>
+                        </div>
+
+                        <!-- Alt Bilgi -->
+                        <div class="flex items-center justify-between text-[11px] text-neutral-400 pt-3 border-t border-borderline/70">
+                            <span>Öneri Sistemleri & UX</span>
+                            <span class="group-hover:text-ink transition-colors flex items-center gap-1 font-medium">
+                                Detayları incele <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Kart Altı Metin -->
+                    <div class="flex items-start justify-between gap-4 px-1">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-ink group-hover:text-neutral-600 transition-colors">
+                                Sinemov.com
+                            </h3>
+                            <p class="text-sm text-muted mt-0.5">
+                                Kullanıcıların anlık ruh haline göre etkileşimli film önerileri sunan keşif platformu.
+                            </p>
+                        </div>
+                        <span class="shrink-0 text-[10px] font-semibold tracking-wider uppercase text-muted border border-borderline rounded-full px-3 py-1 bg-white">
+                            WEB UYGULAMASI • UX
+                        </span>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Tüm Deneyimler & YATEK / Erken Dönem Özeti Butonu -->
+            <div class="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-borderline/60">
+                <div class="text-xs text-muted">
+                    Ayrıca: <strong class="text-ink font-medium">YATEK</strong> (DEÜ Topluluk İnisiyatifi — ~350 yeni üye), <strong class="text-ink font-medium">FreeScan</strong> (2018) ve <strong class="text-ink font-medium">Brandon3</strong> (2017) erken dönem full-stack projeleri.
+                </div>
+                <button onclick="openProjectModal('all')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-borderline text-xs sm:text-sm font-medium text-ink hover:bg-softcard transition-colors shrink-0">
+                    <span>Tüm CV deneyimleri</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 02 / BİRAZ BEN (HAKKIMDA + CV TEKNİK YETKİNLİKLER & EĞİTİM) -->
+        <section id="hakkimda" class="max-w-[1140px] mx-auto px-6 sm:px-10 py-24 border-t border-borderline">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <!-- Sol Başlık Sütunu -->
+                <div class="lg:col-span-5">
+                    <span class="block text-[11px] font-semibold tracking-widest uppercase text-muted mb-3">
+                        02 / BİRAZ BEN
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink leading-[1.15]">
+                        Merakla başlar,<br>
+                        özenle şekillenir.
+                    </h2>
+                    
+                    <!-- Eğitim & Konum Kartı (CV'den) -->
+                    <div class="mt-8 p-6 rounded-3xl bg-white border border-borderline space-y-4">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-9 h-9 rounded-2xl bg-softcard flex items-center justify-center shrink-0 text-ink">
+                                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-semibold text-ink">Dokuz Eylül Üniversitesi - Devam Ediyor.</div>
+                                <div class="text-[11px] text-neutral-400 mt-1">Gazipaşa Fen Lisesi Mezunu</div>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-borderline/70 flex items-center justify-between text-xs">
+                            <span class="text-muted flex items-center gap-1.5">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-ink"></i> İzmir, Türkiye
+                            </span>
+                            <span class="text-muted">Türkçe (Anadil) • İngilizce (B1)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Hikâye & Yetkinlik Sütunu -->
+                <div class="lg:col-span-7 space-y-6">
+                    <p class="font-display font-medium text-xl sm:text-2xl text-ink leading-relaxed tracking-tight">
+                        Karmaşık fikirleri sade, işlevsel ve karakter sahibi dijital ürünlere dönüştürmeyi seviyorum.
+                    </p>
+                    <p class="text-base text-muted leading-relaxed">
+                        2017’den bu yana web uygulamaları, sosyal ticaret girişimleri, öneri sistemleri ve topluluk odaklı platformlar geliştiriyorum. 2023 yılında satın alınan <strong class="text-ink font-medium">Enarmi.com</strong> deneyiminden, üniversite ekosistemini bir araya getiren <strong class="text-ink font-medium">DeuCritic</strong> ve yapay zekâ odaklı <strong class="text-ink font-medium">Terr.ai</strong> projelerine kadar hem teknik mimariyi hem de ürün stratejisini birlikte kurguluyorum.
+                    </p>
+                    <p class="text-base text-muted leading-relaxed">
+                      Sürdürülebilir iş modelleri, kullanıcı deneyimi ve yapay zekâ teknolojilerinin kesişiminde üretmeye devam ediyorum.
+                    </p>
+
+                    <!-- CV Teknik Yetkinlikler Etiketleri -->
+                    <div class="pt-4">
+                        <div class="text-[11px] font-semibold tracking-wider uppercase text-muted mb-3">
+                            TEKNİK YIĞIN & ARAÇLAR
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-borderline text-xs font-medium text-ink">JavaScript</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-borderline text-xs font-medium text-ink">PHP</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-borderline text-xs font-medium text-ink">SQL & İlişkisel Veritabanları</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-borderline text-xs font-medium text-ink">Tailwind CSS</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-borderline text-xs font-medium text-ink">HTML / CSS / AJAX</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-borderline text-xs font-medium text-ink">Supabase</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-borderline text-xs font-medium text-ink">Android Geliştirme</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-borderline text-xs font-medium text-ink">Git & GitHub</span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-neon/40 border border-neon text-xs font-semibold text-ink">AI Ürün Geliştirme</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 / DEFTER (BLOG & NOTLAR) -->
+        <section id="yazilar" class="max-w-[1140px] mx-auto px-6 sm:px-10 py-24 border-t border-borderline">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="block text-[11px] font-semibold tracking-widest uppercase text-muted mb-2.5">
+                        03 / DEFTER
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl tracking-tight text-ink">
+                        Düşünceler, notlar, keşifler.
+                    </h2>
+                </div>
+                <p class="text-sm text-muted">
+                    Ürün geliştirme, girişimcilik ve yapay zekâ üzerine kısa yazılar.
+                </p>
+            </div>
+
+            <!-- 3 Sütunlu Minimal Blog Kartları -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Blog Yazısı 1 -->
+                <article onclick="openBlogModal(0)" class="group cursor-pointer rounded-3xl bg-white border border-borderline p-7 sm:p-8 flex flex-col justify-between hover:border-neutral-300 transition-all">
+                    <div>
+                        <div class="flex items-center gap-2.5 text-[11px] font-semibold tracking-wider uppercase text-muted mb-6">
+                            <span class="text-ink">GİRİŞİMCİLİK</span>
+                            <span>•</span>
+                            <span>12 ŞUB 2026</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink leading-snug group-hover:text-neutral-600 transition-colors mb-3">
+                            Bir ürün ekibine: Enarmi yolculuğundan notlar
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Küçük bir fikirle başlayıp satın alma süreciyle tamamlanan bir sosyal ticaret girişiminde ürün ve ekip ölçeklemek üzerine.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-borderline/60 flex items-center justify-between text-xs font-medium text-ink">
+                        <span>Yazıyı oku</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-muted group-hover:text-ink group-hover:translate-x-1 transition-all"></i>
+                    </div>
+                </article>
+
+                <!-- Blog Yazısı 2 -->
+                <article onclick="openBlogModal(1)" class="group cursor-pointer rounded-3xl bg-white border border-borderline p-7 sm:p-8 flex flex-col justify-between hover:border-neutral-300 transition-all">
+                    <div>
+                        <div class="flex items-center gap-2.5 text-[11px] font-semibold tracking-wider uppercase text-muted mb-6">
+                            <span class="text-ink">ÜRÜN & TOPLULUK</span>
+                            <span>•</span>
+                            <span>28 OCA 2026</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink leading-snug group-hover:text-neutral-600 transition-colors mb-3">
+                            Kampüs içi dijital topluluklarda güven ve anonimlik dengesi
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            DeuCritic’i geliştirirken yapıcı geri bildirim kültürünü korumanın ve kullanıcı deneyimini sade tutmanın yolları.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-borderline/60 flex items-center justify-between text-xs font-medium text-ink">
+                        <span>Yazıyı oku</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-muted group-hover:text-ink group-hover:translate-x-1 transition-all"></i>
+                    </div>
+                </article>
+
+                <!-- Blog Yazısı 3 -->
+                <article onclick="openBlogModal(2)" class="group cursor-pointer rounded-3xl bg-white border border-borderline p-7 sm:p-8 flex flex-col justify-between hover:border-neutral-300 transition-all">
+                    <div>
+                        <div class="flex items-center gap-2.5 text-[11px] font-semibold tracking-wider uppercase text-muted mb-6">
+                            <span class="text-ink">GELİŞTİRME & AI</span>
+                            <span>•</span>
+                            <span>10 OCA 2026</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink leading-snug group-hover:text-neutral-600 transition-colors mb-3">
+                            Tasarım ve kod arasında köprü kurmak: Terr.ai prototipleme süreci
+                        </h3>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Yapay zekâ yeteneklerini karmaşık arayüzlere boğmadan, gerçekten işe yarayan kullanıcı odaklı deneyimlere dönüştürmek.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-borderline/60 flex items-center justify-between text-xs font-medium text-ink">
+                        <span>Yazıyı oku</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-muted group-hover:text-ink group-hover:translate-x-1 transition-all"></i>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Tüm Yazılar Butonu -->
+            <div class="mt-10">
+                <button onclick="openBlogModal(0)" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-borderline text-xs sm:text-sm font-medium text-ink hover:bg-softcard transition-colors">
+                    <span>Tüm yazılar</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 04 / BİRLİKTE ÜRETELİM (İLETİŞİM) -->
+        <section id="iletisim" class="max-w-[1140px] mx-auto px-6 sm:px-10 py-24 sm:py-28 border-t border-borderline">
+            <div class="max-w-2xl">
+                <span class="block text-[11px] font-semibold tracking-widest uppercase text-muted mb-3">
+                    04 / BİRLİKTE ÜRETELİM
+                </span>
+                <h2 class="font-display font-extrabold text-4xl sm:text-5xl md:text-[3.5rem] leading-[1.08] tracking-tightest text-ink mb-6">
+                    Aklında güzel bir<br>
+                    fikir mi var?
+                </h2>
+                <p class="text-base sm:text-lg text-muted leading-relaxed mb-9">
+                    Yeni bir web uygulaması, dijital ürün fikri veya iş birliği için birlikte hayata geçirmek üzere bir merhaba yeterli.
+                </p>
+
+                <!-- İletişim Aksiyonları (CV'deki gerçek iletişim bilgileri) -->
+                <div class="flex flex-wrap items-center gap-3.5">
+                    <a href="mailto:eniscagrigilik1@gmail.com" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-ink text-white text-sm font-medium hover:bg-neutral-800 transition-all">
+                        <span>Merhaba de</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-neon"></i>
+                    </a>
+                    <button onclick="copyEmail()" id="copyEmailBtn" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white border border-borderline text-sm font-medium text-ink hover:bg-softcard transition-colors">
+                        <i data-lucide="copy" class="w-4 h-4 text-muted"></i>
+                        <span id="copyEmailText">eniscagrigilik1@gmail.com</span>
+                    </button>
+                </div>
+
+                <div class="mt-6 flex flex-wrap items-center gap-6 text-xs text-muted">
+                    <a href="tel:+905466877307" class="hover:text-ink transition-colors flex items-center gap-1.5">
+                        <i data-lucide="phone" class="w-3.5 h-3.5"></i> +90 546 687 73 07
+                    </a>
+                    <span class="flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> İzmir, Türkiye
+                    </span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-borderline bg-canvas">
+        <div class="max-w-[1140px] mx-auto px-6 sm:px-10 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+            <div class="flex items-center gap-3">
+                <span class="font-display font-bold text-sm text-ink">eniscagri.</span>
+                <span>© 2026 Enis Çağrı. Özenle tasarlandı.</span>
+            </div>
+
+            <div class="flex items-center gap-6 font-medium">
+                <a href="https://www.eniscagri.com" target="_blank" rel="noopener" class="hover:text-ink transition-colors">Web</a>
+                <a href="https://linkedin.com/in/eniscagri" target="_blank" rel="noopener" class="hover:text-ink transition-colors">LinkedIn</a>
+                <a href="https://github.com/eniscagri" target="_blank" rel="noopener" class="hover:text-ink transition-colors">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PROJE & BLOG OKUMA MODALI (Tam Etkileşimli İnceleme Deneyimi) -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-ink/40 backdrop-blur-xs">
+        <div class="bg-canvas border border-borderline rounded-4xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-7 sm:p-10 shadow-2xl relative animate-fadeIn">
+            <button onclick="closeModal()" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-white border border-borderline flex items-center justify-center text-ink hover:bg-softcard transition-colors" aria-label="Kapat">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Lucide ikonlarını başlat
+        lucide.createIcons();
+
+        // E-posta kopyalama fonksiyonu
+        function copyEmail() {
+            navigator.clipboard.writeText('eniscagrigilik1@gmail.com');
+            const textEl = document.getElementById('copyEmailText');
+            const originalText = textEl.innerText;
+            textEl.innerText = 'E-posta kopyalandı!';
+            setTimeout(() => {
+                textEl.innerText = originalText;
+            }, 2200);
+        }
+
+        // CV Proje ve Deneyim Detayları
+        const projectDetails = {
+            deucritic: {
+                tag: 'KURUCU & FULL-STACK DEVELOPER • EYLÜL 2025 — KASIM 2026',
+                title: 'DeuCritic — Kampüs & Öğrenci Topluluğu Platformu',
+                summary: 'Dokuz Eylül Üniversitesi öğrencileri için akademik ve sosyal geri bildirim, kampüs yaşamı, öğrenci fırsatları ve topluluk tartışmalarına odaklanan dijital platform.',
+                bullets: [
+                    'Hem anonim hem de açık kullanıcı katkılarını, konu bazlı tartışmaları ve öğrenci odaklı öneri mekanizmalarını destekleyen uçtan uca ürün mimarisi geliştirildi.',
+                    'Şeffaflık, yapıcı geri bildirim ve öğrenci merkezli iyileştirme odağında teknik geliştirme, ürün yönü ve kullanıcı deneyimi süreçleri yönetildi.',
+                    'Kurumsal iş birliği ve platformun üniversite genelinde daha geniş benimsenmesi amacıyla üniversite paydaşlarıyla görüşmeler başlatıldı.'
+                ],
+                stack: ['PHP', 'JavaScript', 'SQL', 'Tailwind CSS', 'AJAX', 'Ürün Stratejisi']
+            },
+            enarmi: {
+                tag: 'FULL-STACK DEVELOPER • KASIM 2021 — KASIM 2023 (SATIN ALINDI)',
+                title: 'Enarmi.com — Sosyal Ticaret & C2C Pazar Yeri',
+                summary: 'Sosyal medya etkileşimlerini e-ticaret ve yerel C2C pazar yeri işlevselliğiyle birleştiren girişim.',
+                bullets: [
+                    'Kullanıcıların içerik yayınlayabildiği; beğeni, yorum ve paylaşım yoluyla etkileşime geçebildiği sosyal ticaret altyapısı geliştirildi.',
+                    'Girişim üzerine 2 yıl uğraşıldı. 3 kişilik çekirdek ekipten büyük bir organizasyona getirildi ve ürün odaklı mühendislik süreçleri kurgulandı.',
+                    'Proje Kasım 2023 tarihinde başka bir şirkete satılarak (Exit) başarılı bir şekilde devredildi.'
+                ],
+                stack: ['Full-Stack Web', 'E-Ticaret Mimarisi', 'İlişkisel Veritabanı', 'Ekip Ölçekleme']
+            },
+            terrai: {
+                tag: 'BAĞIMSIZ PROJELER • AKTİF GELİŞTİRME',
+                title: 'Terr.ai (Yapay Zekâ) & Nova (Android Uygulaması)',
+                summary: 'Yeni nesil yapay zekâ yeteneklerini kullanıcı merkezli ürünlere dönüştüren bağımsız Ar-Ge ve mobil geliştirme çalışmaları.',
+                bullets: [
+                    'Terr.ai: Yapay zekânın farklı uygulama alanlarını keşfetmek ve faydalı, kullanıcı odaklı dijital deneyimler oluşturmak amacıyla geliştirilen AI tabanlı ürün konsepti.',
+                    'Nova Android App: GitHub kaynak kodu yönetimi ve Google Play Console sürüm yayınlama süreçleri dahil olmak üzere geliştirilen ve bakımı sürdürülen Android uygulaması.'
+                ],
+                stack: ['Yapay Zekâ Entegrasyonu', 'Android Geliştirme', 'Google Play Console', 'Git / GitHub']
+            },
+            sinemov: {
+                tag: 'FULL-STACK DEVELOPER • MART 2024 — MART 2025',
+                title: 'Sinemov.com — Ruh Hali Bazlı Film Keşif Platformu',
+                summary: 'Kullanıcıların mevcut ruh hallerine göre film önerileri sunmak üzere tasarlanmış etkileşimli keşif platformu.',
+                bullets: [
+                    'Film keşfini daha ilgi çekici ve kişiselleştirilmiş hale getirmeyi amaçlayan öneri odaklı kullanıcı deneyimi geliştirildi.',
+                    'Hızlı erişim ve düşük sürtünmeli arayüz kurgusuyla kullanıcıların karar verme süresini kısaltan öneri akışı kurgulandı.'
+                ],
+                stack: ['JavaScript', 'PHP', 'SQL', 'Öneri Sistemleri', 'UI/UX']
+            },
+            all: {
+                tag: 'TÜM DENEYİM & TOPLULUK GEÇMİŞİ (2017 — 2026)',
+                title: 'Kariyer, Topluluk ve Erken Dönem Projeler',
+                summary: 'Enis Çağrı Gilik’in CV’sinde yer alan tüm profesyonel deneyimler ve üniversite inisiyatifleri.',
+                bullets: [
+                    'DeuCritic (Eyl 2025 – Kas 2026): Kurucu & Full-Stack Developer — DEÜ öğrenci platformu.',
+                    'YATEK (Dokuz Eylül Üniversitesi): Yaklaşık 350 yeni üye kazandıran üniversite topluluk inisiyatifinde tanıtım ve topluluk oluşturma çalışmaları.',
+                    'Sinemov.com (Mar 2024 – Mar 2025): Full-Stack Developer — Ruh hali bazlı film öneri platformu.',
+                    'Enarmi.com (Kas 2021 – Kas 2023): Full-Stack Developer - 2023’te satın alınan sosyal ticaret girişimi.',
+                    'FreeScan (2018) & Brandon3 (2017): Antalya merkezli erken dönem full-stack yazılım geliştirme deneyimleri.'
+                ],
+                stack: ['JavaScript', 'PHP', 'SQL', 'Tailwind CSS', 'Supabase', 'Android']
+            }
+        };
+
+        // Blog Yazıları İçeriği
+        const blogPosts = [
+            {
+                category: 'GİRİŞİMCİLİK',
+                date: '12 ŞUBAT 2026',
+                title: 'Bir ürün ekibine: Enarmi yolculuğundan notlar',
+                paragraphs: [
+                    'Bir dijital ürünü ilk kod satırından itibaren geliştirirken en kritik eşik, fikrin teknik olarak çalışmasından ziyade insanların onu günlük alışkanlıklarına dahil etmesidir. Enarmi.com sürecinde sosyal etkileşim ile yerel ticareti aynı potada eritirken bunu yakından deneyimledik.',
+                    'Bir organizasyona dönüşürken kod kalitesi kadar iletişim mimarisinin de ölçeklenmesi gerekiyor. Kasım 2023’te gerçekleşen satın alma süreci, ürün odaklı mühendisliğin ve ekip uyumunun en somut çıktısı oldu.'
+                ]
+            },
+            {
+                category: 'ÜRÜN & TOPLULUK',
+                date: '28 OCAK 2026',
+                title: 'Kampüs içi dijital topluluklarda güven ve anonimlik dengesi',
+                paragraphs: [
+                    'DeuCritic’i Dokuz Eylül Üniversitesi öğrencileri için tasarlarken en çok üzerinde durduğum konu ifade özgürlüğü ile yapıcı tartışma kültürü arasındaki ince çizgiydi.',
+                    'Hem anonim hem de açık katkılara izin veren hibrit bir yapı kurgulamak, öğrencilerin çekinmeden akademik ve sosyal geri bildirim paylaşmasını sağlarken topluluk moderasyonunu da sağlıklı tuttu.'
+                ]
+            },
+            {
+                category: 'GELİŞTİRME & AI',
+                date: '10 OCAK 2026',
+                title: 'Tasarım ve kod arasında köprü kurmak: Terr.ai prototipleme süreci',
+                paragraphs: [
+                    'Yapay zekâ teknolojileri çok hızlı gelişiyor; ancak kullanıcılar karmaşık parametreler değil, sorunlarını sessizce ve zarifçe çözen ürünler arıyor.',
+                    'Terr.ai üzerinde çalışırken önceliğim, yapay zekâ yeteneklerini sade bir arayüz dilinin arkasına gizleyerek doğrudan sonuca odaklanan bir deneyim tasarlamak oldu.'
+                ]
+            }
+        ];
+
+        function openProjectModal(key) {
+            const data = projectDetails[key];
+            if (!data) return;
+
+            const bulletsHtml = data.bullets.map(b => `
+                <li class="flex items-start gap-3 text-sm text-neutral-600 leading-relaxed">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ink mt-2 shrink-0"></span>
+                    <span>${b}</span>
+                </li>
+            `).join('');
+
+            const stackHtml = data.stack.map(s => `
+                <span class="px-3 py-1 rounded-full bg-white border border-borderline text-xs font-medium text-ink">${s}</span>
+            `).join('');
+
+            document.getElementById('modalContent').innerHTML = `
+                <span class="inline-block text-[11px] font-semibold tracking-widest uppercase text-muted mb-3">${data.tag}</span>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight mb-4">${data.title}</h3>
+                <p class="text-base text-muted leading-relaxed mb-6">${data.summary}</p>
+                <div class="p-5 rounded-2xl bg-white border border-borderline mb-6">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-ink mb-3">Öne Çıkan Katkılar & Kazanımlar</div>
+                    <ul class="space-y-2.5">${bulletsHtml}</ul>
+                </div>
+                <div class="flex flex-wrap gap-2">${stackHtml}</div>
+            `;
+
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openBlogModal(index) {
+            const post = blogPosts[index];
+            if (!post) return;
+
+            const bodyHtml = post.paragraphs.map(p => `
+                <p class="text-base text-neutral-700 leading-relaxed mb-4">${p}</p>
+            `).join('');
+
+            document.getElementById('modalContent').innerHTML = `
+                <div class="flex items-center gap-2.5 text-[11px] font-semibold tracking-widest uppercase text-muted mb-3">
+                    <span class="text-ink">${post.category}</span>
+                    <span>•</span>
+                    <span>${post.date}</span>
+                </div>
+                <h3 class="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight leading-snug mb-6">${post.title}</h3>
+                <div class="border-t border-borderline pt-6">
+                    ${bodyHtml}
+                </div>
+                <div class="mt-8 pt-5 border-t border-borderline flex items-center justify-between">
+                    <span class="text-xs text-muted">Yazar: <strong class="text-ink">Enis Çağrı Gilik</strong></span>
+                    <div class="flex gap-2">
+                        ${blogPosts.map((_, i) => `
+                            <button onclick="openBlogModal(${i})" class="w-8 h-8 rounded-full text-xs font-semibold ${i === index ? 'bg-ink text-white' : 'bg-white border border-borderline text-ink hover:bg-softcard'}">
+                                ${i + 1}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Modal dışına tıklayınca kapatma
+        document.getElementById('detailModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // ESC tuşu ile modal kapatma
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
